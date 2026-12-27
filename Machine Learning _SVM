@@ -1,0 +1,52 @@
+Support Vector Machines (SVM)
+
+Central Idea : 
+
+Support Vector Machines (SVMs) solve classification problems by finding the best possible boundary between two classes. Instead of directly separating data in its original feature space, SVMs can map it into a higher-dimensional space where complex patterns may become easier to separate using a linear boundary.
+
+The goal is to find a hyperplane that maximizes the margin (distance) between the two classes. The data points closest to this boundary are called support vectors. They play the most important role in defining the decision boundary.
+
+When the data cannot be perfectly separated, SVMs allow some classification errors through a soft-margin approach.
+
+Summary : 
+
+1. The Problem
+
+Simple linear classifiers struggle when data has complex decision boundaries. On the other hand, more complex models can overfit the training data, making it difficult to generalize to unseen examples.
+
+Earlier optimal-margin classifiers also assumed that the training data could be perfectly separated, which limited their practical use.
+
+2. The Method
+
+Cortes and Vapnik extended the optimal-margin approach to handle data that is not perfectly separable.
+
+They introduced two important ideas:
+
+- Soft Margin: Allows some data points to be misclassified using slack variables. A penalty parameter controls the trade-off between maximizing the margin and minimizing classification errors.
+- Kernel Trick: Uses kernel functions to calculate similarities (inner products) between data points in a higher-dimensional feature space without explicitly calculating all the transformed coordinates.
+
+This makes it possible to learn non-linear decision boundaries while still solving a linear classification problem in the transformed feature space.
+
+3. Key Findings
+
+The paper connects a model's ability to generalize with two factors:
+
+- Training error: How many training examples the classifier gets wrong.
+- Model capacity: How complex the decision boundary can be, measured using concepts such as VC-dimension.
+
+It also establishes a generalization bound related to the number of support vectors compared with the total number of training examples.
+
+Polynomial support-vector networks showed strong performance on Optical Character Recognition (OCR) tasks compared with several classical learning algorithms. They achieved this without depending on manually designed domain-specific invariances.
+
+4. Limitations
+
+- The original formulation focuses on binary classification (two classes).
+- Performance depends heavily on the choice of kernel and penalty parameter.
+- Training can become computationally expensive with very large datasets.
+- Applying SVMs directly to high-dimensional raw images can be challenging.
+
+This is why many modern applications, including medical and agricultural imaging, first extract or select meaningful features and then use those features as input to an SVM.
+
+Main Takeaway
+
+SVMs are based on a simple idea: find a decision boundary that separates classes with the largest possible margin. The kernel trick helps handle non-linear patterns, while the soft-margin approach makes the classifier usable even when the data is not perfectly separable.
